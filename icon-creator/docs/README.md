@@ -4,12 +4,7 @@ Use **Configure Icons** to choose when an icon appears, which artwork it uses, a
 
 Reach for this guide when you want that checkmark to look different in a particular view or respond to someone using it. A little CSS can give it a different color in the Unscheduled sidebar, enlarge it on mobile, or change the ring that appears when you hover over its event. A little JavaScript can show the appointment title on hover or open a menu on click. Start with a rule you already use and try the example closest to what you want to add.
 
-## Start here
-
-- [Show a tooltip](recipes.md#add-a-tooltip-or-quick-action)
-- [Change an icon’s color and size](artwork-and-styling.md#change-one-icons-color-and-size)
-- [Build a click menu](recipes.md#build-a-click-menu)
-- [Choose artwork and color based on status](recipes.md#choose-artwork-and-color-based-on-status)
+<a name="start-here"></a>
 
 ## All topics
 
