@@ -4,7 +4,7 @@ Use **Configure Icons** to choose when an icon appears, which artwork it uses, a
 
 Reach for this guide when you want that checkmark to look different in a particular view or respond to someone using it. A little CSS can give it a different color in the Unscheduled sidebar, enlarge it on mobile, or change the ring that appears when you hover over its event. A little JavaScript can show the appointment title on hover or open a menu on click. Start with a rule you already use and try the example closest to what you want to add.
 
-## [🎨 Artwork and styling](artwork-and-styling.md)
+## 🎨 [Artwork and styling](artwork-and-styling.md)
 
 - <a name="use-artwork-from-a-url"></a>[Use artwork from a URL](artwork-and-styling.md#use-artwork-from-a-url)
 - <a name="style-icons-with-css"></a>[Style icons with CSS](artwork-and-styling.md#style-icons-with-css)
@@ -13,7 +13,7 @@ Reach for this guide when you want that checkmark to look different in a particu
   - <a name="style-the-ring-on-a-hovered-event"></a>[Style the ring on a hovered event](artwork-and-styling.md#style-the-ring-on-a-hovered-event)
   - <a name="give-unscheduled-icons-their-own-colors"></a>[Give Unscheduled icons their own colors](artwork-and-styling.md#give-unscheduled-icons-their-own-colors)
 
-## [🛠️ Icon action recipes](recipes.md)
+## 🛠️ [Icon action recipes](recipes.md)
 
 - <a name="add-a-tooltip-or-quick-action"></a>[Add a tooltip or quick action](recipes.md#add-a-tooltip-or-quick-action)
   - <a name="show-a-message-on-hover"></a>[Show a message on hover](recipes.md#show-a-message-on-hover)
@@ -39,7 +39,7 @@ Reach for this guide when you want that checkmark to look different in a particu
   - <a name="control-hover-stacking-and-sidebar-visibility"></a>[Control hover stacking and sidebar visibility](recipes.md#control-hover-stacking-and-sidebar-visibility)
 - <a name="build-a-click-menu"></a>[Build a click menu](recipes.md#build-a-click-menu)
 
-## [📚 Icon Actions API reference](api-reference.md)
+## 📚 [Icon Actions API reference](api-reference.md)
 
 - <a name="api-reference"></a>[API reference](api-reference.md#api-reference)
   - <a name="page-and-rule-controls"></a>[Page and rule controls](api-reference.md#page-and-rule-controls)
