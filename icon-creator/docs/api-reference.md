@@ -6,27 +6,10 @@
 
 Use this section when you need to check what a call accepts or what you can read inside a handler. The Icon Actions API is version `1`. Its controls apply to the current page, and the example handlers treat loaded event data as read-only.
 
-### Page and rule controls
-
-A rule selector is either `{ iconActionId: 'appointment-confirmation' }` or `{ ruleId: 'your-permanent-rule-id' }`. Pass one nonempty ID and match its spelling exactly. A handler type is either `'click'` or `'hover'`.
-
-| API member | Arguments and result |
-| --- | --- |
-| `api.version` | Read-only number, currently `1`. |
-| `api.listRules()` | Returns an array of rule controls in Icon List order, including rules switched off. |
-| `api.getRule(selector)` | Returns one rule control, or `null` if the ID has no match. |
-| `api.register(options)` | Takes one rule selector plus `handlerType`, an `action(context)` function, and an optional nonempty `registrationKey` string. Returns a registration. |
-| `api.rerender()` | Rebuilds icons for loaded events and clears handler suspensions. Returns nothing. This runs cleanup and makes old handles stale. External registrations and pending click locks survive. No provider fetch or event save is requested. |
-| `api.getHoverAppearance()` | Returns a snapshot with boolean `focusRing` and `bringToFront` properties. |
-| `api.setHoverAppearance(options)` | Takes one or both of `focusRing` and `bringToFront` as booleans. Returns the updated snapshot. |
-| `api.getUnscheduledIconsEnabled()` | Returns the current sidebar visibility as a boolean. |
-| `api.setUnscheduledIconsEnabled(enabled)` | Takes a boolean and returns the resulting boolean. |
-
-Each rule exposes read-only `name`, `ruleId`, `iconActionId`, `enabled`, `visibleRuleEnabled`, `placements`, and `handlers`. Use `visibleRuleEnabled` to check the saved On/Off switch and `enabled` to check whether session actions are allowed. Each read of `handlers` gives a snapshot with a `click` and a `hover` entry. Each entry has `source` (`'external'`, `'inline'`, or `'none'`), `registrationId` (string or `null`), `externalCount` (number), and `suspended` (boolean). Check those flags alongside `source` when diagnosing a handler that appears eligible.
-
-The rule methods return that rule control. They are `enable()`, `disable()`, `clearHandlers()`, `clearHandlers({ handlerType })`, and `retry({ handlerType })`. Retry clears suspension for one trigger. The next interaction runs the handler when the rule is enabled and there’s no unresolved Promise for that target.
-
-A registration exposes read-only `id`, `rule`, `handlerType`, and `registrationKey` (string or `null`). Its `unregister()` method returns `true` if it removed the registration and `false` if it was already gone.
+- [Handler inputs and cleanup](#handler-inputs-and-cleanup)
+- [Icon handle](#icon-handle)
+- [Page and rule controls](#page-and-rule-controls)
+- [Errors and rendered selectors](#errors-and-rendered-selectors)
 
 ### Handler inputs and cleanup
 
@@ -73,6 +56,28 @@ Regular placement is `{ kind: 'inline' }` (before the title), `{ kind: 'chip' }`
 The appearance methods return `{ applied: true }` or `{ applied: false, reason: 'stale-icon' }`. See [the color options](recipes.md#what-you-can-pass-to-setcolors) for the values `setColors()` accepts. CSS custom properties support CSS values such as `currentColor` and `transparent`.
 
 In **Before Icon Render**, `icon.setArtworkUrls([{ url, fit, mask, metadata }, ...])` uses up to three linked images for a matching rule. This method is available only during that trigger. The visible icon’s `setArtworkUrl()` changes a single icon.
+
+### Page and rule controls
+
+A rule selector is either `{ iconActionId: 'appointment-confirmation' }` or `{ ruleId: 'your-permanent-rule-id' }`. Pass one nonempty ID and match its spelling exactly. A handler type is either `'click'` or `'hover'`.
+
+| API member | Arguments and result |
+| --- | --- |
+| `api.version` | Read-only number, currently `1`. |
+| `api.listRules()` | Returns an array of rule controls in Icon List order, including rules switched off. |
+| `api.getRule(selector)` | Returns one rule control, or `null` if the ID has no match. |
+| `api.register(options)` | Takes one rule selector plus `handlerType`, an `action(context)` function, and an optional nonempty `registrationKey` string. Returns a registration. |
+| `api.rerender()` | Rebuilds icons for loaded events and clears handler suspensions. Returns nothing. This runs cleanup and makes old handles stale. External registrations and pending click locks survive. No provider fetch or event save is requested. |
+| `api.getHoverAppearance()` | Returns a snapshot with boolean `focusRing` and `bringToFront` properties. |
+| `api.setHoverAppearance(options)` | Takes one or both of `focusRing` and `bringToFront` as booleans. Returns the updated snapshot. |
+| `api.getUnscheduledIconsEnabled()` | Returns the current sidebar visibility as a boolean. |
+| `api.setUnscheduledIconsEnabled(enabled)` | Takes a boolean and returns the resulting boolean. |
+
+Each rule exposes read-only `name`, `ruleId`, `iconActionId`, `enabled`, `visibleRuleEnabled`, `placements`, and `handlers`. Use `visibleRuleEnabled` to check the saved On/Off switch and `enabled` to check whether session actions are allowed. Each read of `handlers` gives a snapshot with a `click` and a `hover` entry. Each entry has `source` (`'external'`, `'inline'`, or `'none'`), `registrationId` (string or `null`), `externalCount` (number), and `suspended` (boolean). Check those flags alongside `source` when diagnosing a handler that appears eligible.
+
+The rule methods return that rule control. They are `enable()`, `disable()`, `clearHandlers()`, `clearHandlers({ handlerType })`, and `retry({ handlerType })`. Retry clears suspension for one trigger. The next interaction runs the handler when the rule is enabled and there’s no unresolved Promise for that target.
+
+A registration exposes read-only `id`, `rule`, `handlerType`, and `registrationKey` (string or `null`). Its `unregister()` method returns `true` if it removed the registration and `false` if it was already gone.
 
 ### Errors and rendered selectors
 

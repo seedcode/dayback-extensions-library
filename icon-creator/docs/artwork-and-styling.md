@@ -2,12 +2,14 @@
 
 [Icon Creator developer guide](README.md)
 
-## Use artwork from a URL
+## On this page
 
-In **Choose the icon → Upload Icons**, open **Add from URL**. Paste a direct HTTPS link to a PNG, JPG, or ICO image and click **Preview**. To bring in a list, choose **Paste URLs**, put one link per line, and choose **Add URLs**. DayBack previews each link independently. Use **+ Add URL** to add another row. You can work with up to 30 links at a time and choose how to save each one. Open **Edit Details** for **Fit**, **Fill**, and **Border rounding**. Fit shows the whole image and Fill crops the edges to fill the square. The same card lets you add an optional short code and protect the saved artwork for icon actions.
-
-- **Link in Saved Icons** saves the URL and framing so you can reuse the artwork. Each viewer’s browser loads the image from its original host. Use a trusted host and a stable link that your viewers can access. The host may receive network information such as the viewer’s IP address. An expired link or a host that blocks embedding can stop the artwork from displaying.
-- **Import a copy** opens the same crop editor used for uploaded files. The copy starts with the framing and rounding you chose on the URL card. Drag the image to pan or use **Zoom** to refine the crop, then choose **Save to Saved Icons**. The saved image counts toward your group’s storage limit. The image host must allow DayBack to read the image. If the image previews but the import fails, download the image with permission and upload the file in **Upload Icons**.
+- [Style icons with CSS](#style-icons-with-css)
+  - [Find the right selector](#find-the-right-selector)
+  - [Change one icon’s color and size](#change-one-icons-color-and-size)
+  - [Give Unscheduled icons their own colors](#give-unscheduled-icons-their-own-colors)
+  - [Style the ring on a hovered event](#style-the-ring-on-a-hovered-event)
+- [Use artwork from a URL](#use-artwork-from-a-url)
 
 ## Style icons with CSS
 
@@ -55,19 +57,6 @@ The CSS size adjustment changes the artwork itself. To change how much space Day
 
 If you use an [**On Icon Click** action to change the icon’s color](recipes.md#give-immediate-click-feedback), remove the matching `--dbkext-eir-icon-color` declaration. As long as that CSS declaration applies, its color takes precedence over the JavaScript change.
 
-### Style the ring on a hovered event
-
-When someone hovers over an event or its exposed corner badge, DayBack can outline both and temporarily bring them above overlapping events. Open **Calendar Hover Highlight** to copy a selector for both rings. If your Custom CSS targets only certain events, their corner badges follow the ring color, width, and offset set on those events.
-```css
-#calendar :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]),
-.mobile :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]) {
-  --dbkext-eir-hover-ring-color: #2563eb;
-  --dbkext-eir-hover-ring-width: 2px;
-  --dbkext-eir-hover-ring-offset: 2px;
-}
-```
-Set the width to `0px` to suppress the ring for this selector while preserving foreground promotion. When active, the ring uses the `.dbkext-event-icon-rules-hover-ring` class on the event and its badge anchor. If two matching icons specify a ring for the same event, normal CSS specificity and source order decide which style wins. Use [the page-wide hover controls](recipes.md#control-hover-stacking-and-sidebar-visibility) to change the stacking behavior itself.
-
 ### Give Unscheduled icons their own colors
 
 In **Unscheduled Events**, use **Copy CSS** to get a sidebar-specific selector. The second block lets you tune contrast for DayBack’s Dark Mode. When an event has more icons than fit in its sidebar row, a button such as **+3** shows how many are hidden. The same colors apply to those extra icons when you click the button to show them.
@@ -86,3 +75,23 @@ In **Unscheduled Events**, use **Copy CSS** to get a sidebar-specific selector. 
 }
 ```
 Icon color applies to recolorable artwork, including inline icons. The background and border apply to the trailing squares and round badges. The unscheduled sidebar trailing grid uses a fixed 20 px icon layout. Use the unscheduled sidebar snippet for color changes.
+
+### Style the ring on a hovered event
+
+When someone hovers over an event or its exposed corner badge, DayBack can outline both and temporarily bring them above overlapping events. Open **Calendar Hover Highlight** to copy a selector for both rings. If your Custom CSS targets only certain events, their corner badges follow the ring color, width, and offset set on those events.
+```css
+#calendar :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]),
+.mobile :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]) {
+  --dbkext-eir-hover-ring-color: #2563eb;
+  --dbkext-eir-hover-ring-width: 2px;
+  --dbkext-eir-hover-ring-offset: 2px;
+}
+```
+Set the width to `0px` to suppress the ring for this selector while preserving foreground promotion. When active, the ring uses the `.dbkext-event-icon-rules-hover-ring` class on the event and its badge anchor. If two matching icons specify a ring for the same event, normal CSS specificity and source order decide which style wins. Use [the page-wide hover controls](recipes.md#control-hover-stacking-and-sidebar-visibility) to change the stacking behavior itself.
+
+## Use artwork from a URL
+
+In **Choose the icon → Upload Icons**, open **Add from URL**. Paste a direct HTTPS link to a PNG, JPG, or ICO image and click **Preview**. To bring in a list, choose **Paste URLs**, put one link per line, and choose **Add URLs**. DayBack previews each link independently. Use **+ Add URL** to add another row. You can work with up to 30 links at a time and choose how to save each one. Open **Edit Details** for **Fit**, **Fill**, and **Border rounding**. Fit shows the whole image and Fill crops the edges to fill the square. The same card lets you add an optional short code and protect the saved artwork for icon actions.
+
+- **Link in Saved Icons** saves the URL and framing so you can reuse the artwork. Each viewer’s browser loads the image from its original host. Use a trusted host and a stable link that your viewers can access. The host may receive network information such as the viewer’s IP address. An expired link or a host that blocks embedding can stop the artwork from displaying.
+- **Import a copy** opens the same crop editor used for uploaded files. The copy starts with the framing and rounding you chose on the URL card. Drag the image to pan or use **Zoom** to refine the crop, then choose **Save to Saved Icons**. The saved image counts toward your group’s storage limit. The image host must allow DayBack to read the image. If the image previews but the import fails, download the image with permission and upload the file in **Upload Icons**.
