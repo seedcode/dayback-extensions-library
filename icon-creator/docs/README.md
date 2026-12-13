@@ -409,21 +409,32 @@ If a handler throws or its returned Promise rejects, DayBack reports the error a
 
 ### Control hover stacking and sidebar visibility
 
-Use the hover controls when you want overlapping events to stay in their usual order or you prefer a quieter hover effect. The ring and foreground promotion are separate settings and both default to `true`.
-```j
+Open **Icon List** and select the **Advanced Settings** gear beside the saved icon count. These four settings are on by default.
+
+| Setting | What it does |
+| --- | --- |
+| **Outline events on hover** | Draws a ring around a hovered event and its corner badges. |
+| **Bring hovered events to the front** | Shows the hovered event above overlapping events. |
+| **Include events without corner badges** | Includes events with no corner badges when bringing hovered events to the front. |
+| **Show icons in Unscheduled Events** | Shows matching icons beside events in the Unscheduled sidebar. |
+
+Choose **Apply & Return to Icon List** to save the settings for the group and apply them in your calendar. Other open calendars pick up the settings when reloaded. **Cancel** discards edits made on this screen.
+
+An icon action can temporarily override the outline, stacking, or sidebar visibility. Outline and stacking work independently.
+```js
 const previousHover = api.getHoverAppearance();
-api.setHoverAppearance({ bringToFront: false }); // Keep the ring and use normal stacking.
-api.setHoverAppearance({ focusRing: false });    // Also remove the ring.
+api.setHoverAppearance({ focusRing: false });    // Hide every ring while keeping current stacking.
+api.setHoverAppearance({ bringToFront: false }); // Use normal stacking.
 api.setHoverAppearance(previousHover);           // Restore the settings you started with.
 ```
-Each setter call applies immediately, including to an event already under the pointer. Omitted settings keep their current value. The controls apply page-wide to the calendar’s icon hover treatment. Custom click and hover handlers continue to work.
+Each setter call applies across the calendar immediately, including to the event already under the pointer. Omitted settings keep their current value. Custom click and hover handlers continue to work.
 ```js
 const previousSidebar = api.getUnscheduledIconsEnabled();
 api.setUnscheduledIconsEnabled(false);
 // Restore sidebar icons when the workflow ends.
 api.setUnscheduledIconsEnabled(previousSidebar);
 ```
-Sidebar visibility affects the Unscheduled sidebar alone. Both controls last for the current page. A reload restores the configured sidebar default and both hover defaults.
+API overrides last for the current page. Reloading restores the settings saved for the group.
 
 ## Build a click menu
 
