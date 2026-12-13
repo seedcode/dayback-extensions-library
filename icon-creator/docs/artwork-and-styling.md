@@ -5,10 +5,6 @@
 ## On this page
 
 - [Style icons with CSS](#style-icons-with-css)
-  - [Find the right selector](#find-the-right-selector)
-  - [Change one icon’s color and size](#change-one-icons-color-and-size)
-  - [Give Unscheduled icons their own colors](#give-unscheduled-icons-their-own-colors)
-  - [Style the ring on a hovered event](#style-the-ring-on-a-hovered-event)
 - [Use artwork from a URL](#use-artwork-from-a-url)
 
 ## Style icons with CSS
@@ -16,6 +12,13 @@
 Set the icon’s usual look in **Appearance** and **Icon Size & Position**. CSS lets you layer on styles for a specific context, such as mobile or the Unscheduled sidebar, or apply one override to every use of the same artwork. The wizard’s **Custom CSS** tab generates the selector and starter code for that override.
 
 An assignment is one use of an icon in a rule, such as the checkmark shown for the Ready status. The saved icon is the reusable artwork you chose for that assignment. Several rules can use the same saved icon.
+
+**In this topic**
+
+- [Find the right selector](#find-the-right-selector)
+- [Change one icon’s color and size](#change-one-icons-color-and-size)
+- [Give Unscheduled icons their own colors](#give-unscheduled-icons-their-own-colors)
+- [Style the ring on a hovered event](#style-the-ring-on-a-hovered-event)
 
 ### Find the right selector
 

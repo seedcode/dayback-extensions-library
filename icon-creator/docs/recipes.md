@@ -5,35 +5,25 @@
 ## On this page
 
 - [Add a tooltip or quick action](#add-a-tooltip-or-quick-action)
-  - [Show a message on hover](#show-a-message-on-hover)
-  - [Show event details in a styled tooltip](#show-event-details-in-a-styled-tooltip)
-  - [Show details on desktop hover and mobile tap](#show-details-on-desktop-hover-and-mobile-tap)
-  - [Give immediate click feedback](#give-immediate-click-feedback)
 - [Build a click menu](#build-a-click-menu)
 - [Enable or pause an icon action](#enable-or-pause-an-icon-action)
 - [Change an icon during an interaction](#change-an-icon-during-an-interaction)
-  - [Check event data and choose colors for both themes](#check-event-data-and-choose-colors-for-both-themes)
-  - [What you can pass to setColors()](#what-you-can-pass-to-setcolors)
-  - [Swap in saved artwork](#swap-in-saved-artwork)
-  - [Show a linked image for this event](#show-a-linked-image-for-this-event)
-  - [Keep the result after a redraw or refresh](#keep-the-result-after-a-redraw-or-refresh)
 - [Choose artwork or skip an icon before it renders](#choose-artwork-or-skip-an-icon-before-it-renders)
-  - [Choose artwork and color based on status](#choose-artwork-and-color-based-on-status)
-  - [Show up to three resource avatars with one rule](#show-up-to-three-resource-avatars-with-one-rule)
-  - [Show an internal icon to selected staff](#show-an-internal-icon-to-selected-staff)
 - [Show and style a spinner](#show-and-style-a-spinner)
-  - [Show a spinner while a click action is busy](#show-a-spinner-while-a-click-action-is-busy)
-  - [Style the spinner or spin your own artwork](#style-the-spinner-or-spin-your-own-artwork)
 - [Use the Icon Actions API from another action](#use-the-icon-actions-api-from-another-action)
-  - [Find a rule and register a click handler](#find-a-rule-and-register-a-click-handler)
-  - [Remove a temporary override or recover a handler](#remove-a-temporary-override-or-recover-a-handler)
-  - [Control hover stacking and sidebar visibility](#control-hover-stacking-and-sidebar-visibility)
 
 ## Add a tooltip or quick action
 
 Your saved rule decides when the icon appears. To give it something to do when someone hovers or clicks, add a handler in the wizard’s **Advanced** editor. A handler is a small piece of JavaScript that runs on that interaction. Try it on a calendar event that already shows the icon.
 
 In **Configure Icons → Icon List**, open the (…) menu on your rule’s card and choose **Advanced**. Pick **On Icon Hover** or **On Icon Click** and paste the example’s function body into **JavaScript**. Choose **View examples** to see more snippets. Turn off the trigger’s **Enable action** switch to pause it and keep its code. Once you're done adding a custom handler, choose **Apply & Return to Icon List**, close settings, and try the interaction on the calendar.
+
+**In this topic**
+
+- [Show a message on hover](#show-a-message-on-hover)
+- [Show event details in a styled tooltip](#show-event-details-in-a-styled-tooltip)
+- [Show details on desktop hover and mobile tap](#show-details-on-desktop-hover-and-mobile-tap)
+- [Give immediate click feedback](#give-immediate-click-feedback)
 
 ### Show a message on hover
 
@@ -211,6 +201,14 @@ Each trigger has an **Enable action** switch. Turning it off keeps the code save
 
 Use the `icon` handle for immediate feedback, such as previewing another color or briefly hiding the icon someone clicked. The change applies to that event’s icon and its visible copies. When DayBack redraws the icons, it evaluates the saved rules again. Switching views, resizing the window enough to trigger an icon redraw, or refreshing the browser can therefore bring a hidden icon back or restore its original artwork and colors. This can happen before a timer in your handler finishes.
 
+**In this topic**
+
+- [Check event data and choose colors for both themes](#check-event-data-and-choose-colors-for-both-themes)
+- [What you can pass to setColors()](#what-you-can-pass-to-setcolors)
+- [Swap in saved artwork](#swap-in-saved-artwork)
+- [Show a linked image for this event](#show-a-linked-image-for-this-event)
+- [Keep the result after a redraw or refresh](#keep-the-result-after-a-redraw-or-refresh)
+
 ### Check event data and choose colors for both themes
 
 This click action supplies feedback only when the event has a title and its status list contains `Ready`. Substitute a status from your own calendar. A quiet `return` is enough when the event doesn’t meet your action’s conditions.
@@ -298,6 +296,12 @@ api?.rerender();
 ## Choose artwork or skip an icon before it renders
 
 Use **Advanced → Before Icon Render** when a saved rule already matches the event and you need a final display decision. The code runs once per matching icon assignment per event on every icon redraw. Copies of the same event use the same result. Read the loaded event through `event` or its `editEvent` alias. This trigger runs synchronously, before any icon element is available. Use `icon.setArtwork()` and `icon.setColors()` to change the proposed display. Background and border colors appear wherever the placement supports them.
+
+**In this topic**
+
+- [Choose artwork and color based on status](#choose-artwork-and-color-based-on-status)
+- [Show up to three resource avatars with one rule](#show-up-to-three-resource-avatars-with-one-rule)
+- [Show an internal icon to selected staff](#show-an-internal-icon-to-selected-staff)
 
 ### Choose artwork and color based on status
 
@@ -398,6 +402,13 @@ These examples customize icon visibility. Use your source’s access settings to
 
 ## Show and style a spinner
 
+Open your rule’s **Advanced → On Icon Click** tab to try these examples.
+
+**In this topic**
+
+- [Show a spinner while a click action is busy](#show-a-spinner-while-a-click-action-is-busy)
+- [Style the spinner or spin your own artwork](#style-the-spinner-or-spin-your-own-artwork)
+
 ### Show a spinner while a click action is busy
 
 When a click starts work that takes a moment, show a spinner in the icon’s place so the person knows their click registered. Try this in **On Icon Click**. It simulates a one-second wait, then checks the appointment’s status and shows a message. In your own action, use the same pattern while waiting for your request or save to finish.
@@ -478,6 +489,12 @@ The same colors work with the built-in spinner. If your workflow should keep the
 ## Use the Icon Actions API from another action
 
 For a tooltip or quick action tied to one rule, start with its **Advanced** editor. Use the Icon Actions API from an existing DayBack app action when a workflow needs to look up rules, temporarily take over a handler, turn sidebar icons on or off for the current page, or change whether hovered events come to the front. Run these snippets after Event Icon Rules has initialized, for example from **After Events Rendered**. The examples in this section share the `api` variable from the first snippet.
+
+**In this topic**
+
+- [Find a rule and register a click handler](#find-a-rule-and-register-a-click-handler)
+- [Remove a temporary override or recover a handler](#remove-a-temporary-override-or-recover-a-handler)
+- [Control hover stacking and sidebar visibility](#control-hover-stacking-and-sidebar-visibility)
 
 ### Find a rule and register a click handler
 
