@@ -37,6 +37,8 @@ In **Configure Icons → Icon List**, open the (…) menu on your rule’s card 
 
 ### Show a message on hover
 
+In **Configure Icons → Icon List**, open the (…) menu for a rule that already shows an icon on the calendar and choose **Advanced**. Paste the snippet below into **On Icon Hover → JavaScript**, then choose **Apply & Return to Icon List**. Back on the calendar, hover over the icon to see the message.
+
 Use the **On Icon Hover** editor. `targetElement: element` anchors the tooltip to the exact icon under the pointer, including a corner badge.
 ```js
 const tip = dbk.tooltip('This appointment is ready for confirmation.', {
@@ -73,7 +75,7 @@ onCleanup(() => { tip?.hide(true); });
 
 ### Show details on desktop hover and mobile tap
 
-Copy the styled tooltip JavaScript above into both action tabs. Add the matching line below at the top of each editor. DayBack’s `isMobileDevice` setting tells each action whether to continue to the tooltip code. In **On Icon Hover**, skip the tooltip on mobile so it opens on desktop hover.
+Copy the [styled tooltip JavaScript](#show-event-details-in-a-styled-tooltip) into both action tabs. Add the matching line below at the top of each editor. DayBack’s `isMobileDevice` setting tells each action whether to continue to the tooltip code. In **On Icon Hover**, skip the tooltip on mobile so it opens on desktop hover.
 ```js
 if (seedcodeCalendar.get('config').isMobileDevice) return;
 ```
@@ -95,7 +97,7 @@ For a color that comes back after a browser refresh, [base it on a saved rule](#
 
 ## Build a click menu
 
-An event icon can open a contextual menu and show whether it’s open or closed. In this example, a right chevron invites people to click. When the menu opens, the icon switches to an up chevron. When the menu closes, the right chevron returns.
+An event icon can open a contextual menu and show whether it’s open or closed. In this example, a right chevron invites people to click. When the menu opens, the icon switches to an up chevron. When the menu closes, the right chevron returns. The example is written for a separate DayBack app action. See [how to find your rule and register a click handler](#find-a-rule-and-register-a-click-handler) if you’re setting one up for the first time.
 
 Using the **Configure Icon** wizard, set the rule’s artwork to a right chevron so the icon starts in the closed state. Then save an up chevron from **Browse Icons** with an arbitrary short code, such as `details-open`. The short code is the name the handler uses to find the up chevron in **Saved Icons**. You can choose your own name if you also update the code below. Select **Protect for icon actions** to keep that name and artwork available to the handler, then choose **Save to Saved Icons**. If you opened the right-chevron rule’s picker for this step, discard the rule edit after saving the artwork. The up chevron stays in Saved Icons and the rule keeps its right chevron.
 
@@ -298,6 +300,8 @@ api?.rerender();
 Use **Advanced → Before Icon Render** when a saved rule already matches the event and you need a final display decision. The code runs once per matching icon assignment per event on every icon redraw. Copies of the same event use the same result. Read the loaded event through `event` or its `editEvent` alias. This trigger runs synchronously, before any icon element is available. Use `icon.setArtwork()` and `icon.setColors()` to change the proposed display. Background and border colors appear wherever the placement supports them.
 
 ### Choose artwork and color based on status
+
+To change how an icon looks for certain events, open the rule’s **Advanced → Before Icon Render** tab in **Configure Icons** and paste the example into **JavaScript**. DayBack runs it after the saved rule matches an event and before drawing the icon. This example uses the event’s status to decide when to show a green alternate icon.
 
 Save alternate artwork with the short code `ready-appointment`. Set **Prevent default action** to **No**. Events without the Ready status keep their usual appearance.
 
