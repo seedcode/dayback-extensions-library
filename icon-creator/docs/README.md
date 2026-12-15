@@ -1,8 +1,12 @@
 # 🧭 Icon Creator developer guide
 
-Use **Configure Icons** to choose when an icon appears, which artwork it uses, and how it looks. You can set its placement, size, and colors for light and dark themes right in the wizard. For example, you can put a green checkmark next to every appointment with the Ready status.
+DayBack’s **Icon Creator** lets you display icons on calendar events to communicate information relevant to your workflow. Using a step-by-step wizard, you can choose from an extensive library of icons or upload your own artwork, customize placement, size, and colors for both light and dark themes, and define the conditions under which each icon appears.
 
-Reach for this guide when you want that checkmark to look different in a particular view or respond to someone using it. A little CSS can give it a different color in the Unscheduled sidebar, enlarge it on mobile, or change the ring that appears when you hover over its event. A little JavaScript can show the appointment title on hover or open a menu on click. Start with a rule you already use and try the example closest to what you want to add.
+While the general user guide covers configuring icons through the wizard, this companion guide is written for developers who want to take customization a step further. With a little CSS and JavaScript, you can control virtually every aspect of an icon’s appearance, behavior, and interactivity.
+
+Perhaps you want an icon to appear in a different color in the Unscheduled sidebar, increase its size on mobile devices, or change its appearance when someone hovers over a calendar event. You can even make icons interactive by revealing appointment details on hover or opening a custom menu on click.
+
+The examples throughout this guide are designed to help you build on what you already have. Start with an existing icon rule, find the example closest to what you want to accomplish, and adapt it to suit your workflow.
 
 <a name="start-here"></a>
 
