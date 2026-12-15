@@ -9,9 +9,7 @@
 
 ## Style icons with CSS
 
-Set the icon’s usual look in **Appearance** and **Icon Size & Position**. CSS lets you layer on styles for a specific context, such as mobile or the Unscheduled sidebar, or apply one override to every use of the same artwork. The wizard’s **Custom CSS** tab generates the selector and starter code for that override.
-
-An assignment is one use of an icon in a rule, such as the checkmark shown for the Ready status. The saved icon is the reusable artwork you chose for that assignment. Several rules can use the same saved icon.
+Set the icon’s usual look in **Appearance** and **Icon Size & Position**. Use **Custom CSS** for a specific context, such as mobile or the Unscheduled sidebar, or to adjust the outline that appears when someone hovers over the event.
 
 **In this topic**
 
@@ -22,25 +20,24 @@ An assignment is one use of an icon in a rule, such as the checkmark shown for t
 
 ### Find the right selector
 
-On desktop, open DayBack’s top-right (…) menu and choose **Configure Icons**. In the **Icon List**, open your rule and go to **Icon Selection → Custom CSS**. If the rule uses different artwork per value, open the picker for the value you want, or for **All other values**, and use **Custom CSS** there. The tab is available once that assignment has artwork.
+On desktop, open DayBack’s top-right (…) menu and choose **Configure Icons**. In the **Icon List**, open the (…) menu on the icon and choose **Advanced → Custom CSS**. Select a **Starter template** and choose **Add to CSS**. The starter is appended to the editor, where you can change values or remove declarations you don’t need. Choose **Save & Return to Icon List** to apply the styles. The **Custom CSS** badge reopens the editor directly. To remove the styles, clear the editor and save.
 
-| Selector choice | When to use it |
+| Selector | What it styles |
 | --- | --- |
-| **Only this use of the icon** | Style the icon for this rule or this mapped value. The style stays with that assignment even if you choose a different icon for it later. |
-| **Every use of this saved icon** | Style the same saved icon across rules. For example, one CSS rule can style the same checkmark for Ready appointments and completed tasks. The style follows the checkmark wherever it’s still used. |
+| `.this-icon` | The artwork shown by this icon, including copies of the same event. |
+| `.this-event` | An event where this icon appears. |
+| `.this-badge-layer` | The layer holding the event’s detached corner badges. |
 
-Choose **All devices** to include desktop and mobile, or **Mobile only** to limit the override to mobile. Then choose what you want to style. **Icon Appearance** styles the icon on the calendar, **Calendar Hover Highlight** styles the event’s hover outline, and **Unscheduled Events** styles icons in the right hand sidebar. These choices determine the conditions under which the copied CSS applies.
+Add `.mobile` before a selector for mobile only or `.alt-view-container` for the Unscheduled sidebar. The **Unscheduled sidebar colors** starter also shows how to set a separate Dark Mode palette. Use `.this-icon[data-assignment-id="…"]` to limit an override to one mapped value using its rendered assignment ID. The editor supports `@media` and `@supports` blocks.
 
-For icon styles, the copied class starts with `dbkext-event-icon-rules-use-` for one assignment or `dbkext-event-icon-rules-artwork-` for all uses of the saved icon. Copy the full selector for your icon. The examples below use `assignment-example` as a placeholder.
+If you already have icon-specific CSS in DayBack’s global **Custom CSS**, copy its declarations into the matching starter and verify the result before removing the original block. If the original selector intentionally styles the same artwork across several configured icons, add the CSS to each icon or keep that shared block in DayBack’s global stylesheet.
 
 ### Change one icon’s color and size
 
-In **Configure Icons**, open your rule and go to **Icon Selection → Custom CSS → Icon Appearance**. Choose **Only this use of the icon**, then select **Copy starter CSS**. The wizard generates a selector that targets the icon for this rule or mapped value. Use that selector in place of the example one below. See [Find the right selector](#find-the-right-selector) for the other targeting options.
+In **Advanced → Custom CSS**, choose **Icon size, position, and colors** and add the starter. For a larger icon only on phones, choose **Icon size and position on mobile**. Try one change at a time. The size and offset lines below enlarge the artwork by two pixels and move it one pixel right and one pixel up.
 
-The **Icon Appearance** example below uses **All devices** to show both selector roots. For a larger icon on phones, choose **Mobile only** before you select **Copy starter CSS**. That gives you just the `.mobile` selector. Try one change at a time. The size and offset lines below enlarge the artwork by two pixels and move it one pixel right and one pixel up.
 ```css
-#calendar .dbkext-event-icon-rules-use-assignment-example,
-.mobile .dbkext-event-icon-rules-use-assignment-example {
+.this-icon {
   --dbkext-eir-icon-color: #1d4ed8;
   --dbkext-eir-icon-size-adjustment: 2px;
   --dbkext-eir-icon-offset-x: 1px;
@@ -64,35 +61,38 @@ If you use an [**On Icon Click** action to change the icon’s color](recipes.md
 
 ### Give Unscheduled icons their own colors
 
-Open your rule’s [**Custom CSS** tab](#find-the-right-selector) in **Configure Icons**. In **Unscheduled Events**, use **Copy CSS** to get a sidebar-specific selector. The second block lets you tune contrast for DayBack’s Dark Mode. When an event has more icons than fit in its sidebar row, a button such as **+3** shows how many are hidden. The same colors apply to those extra icons when you click the button to show them.
+Open the icon’s [**Custom CSS** tab](#find-the-right-selector) and add **Unscheduled sidebar colors**. The second block lets you tune contrast for DayBack’s Dark Mode. When an event has more icons than fit in its sidebar row, a button such as **+3** shows how many are hidden. The same colors apply when you expand the row.
+
 ```css
-.alt-view-container .unscheduled-event .dbkext-event-icon-rules-use-assignment-example {
+.alt-view-container .this-icon {
   --dbkext-eir-icon-color: #172554;
   --dbkext-eir-background-color: #dbeafe;
   --dbkext-eir-border-color: #2563eb;
 }
 
-.alt-view-container .unscheduled-event:is(.theme-dark, .theme-dark *)
-  .dbkext-event-icon-rules-use-assignment-example {
+.theme-dark .alt-view-container .this-icon,
+.alt-view-container .theme-dark .this-icon,
+.alt-view-container .unscheduled-event.theme-dark .this-icon {
   --dbkext-eir-icon-color: #dbeafe;
   --dbkext-eir-background-color: #1e3a5f;
   --dbkext-eir-border-color: #93c5fd;
 }
 ```
-Icon color applies to recolorable artwork, including inline icons. The background and border apply to the trailing squares and round badges. The unscheduled sidebar trailing grid uses a fixed 20 px icon layout. Use the unscheduled sidebar snippet for color changes.
+Icon color applies to recolorable artwork, including inline icons. The background and border apply to the trailing squares and round badges. Trailing icons use the icon’s saved size and artwork offsets. The grid reserves room for the artwork and wraps as needed. Use the unscheduled sidebar snippet for color changes.
 
 ### Style the ring on a hovered event
 
-When someone hovers over an event or its exposed corner badge, DayBack can outline both and temporarily bring them above overlapping events. In your rule’s [**Custom CSS** tab](#find-the-right-selector), open **Calendar Hover Highlight** to copy a selector for both rings. If your Custom CSS targets only certain events, their corner badges follow the ring color, width, and offset set on those events.
+When a hovered event is brought to the front, DayBack can outline the event and its exposed corner badges. In the icon’s [**Custom CSS** tab](#find-the-right-selector), add **Hover outline color, width, and offset** to style both rings.
+
 ```css
-#calendar :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]),
-.mobile :is(.fc-event, .dbkext-event-icon-rules-badge-anchor):has([data-assignment-id="assignment-example"]) {
+.this-event,
+.this-badge-layer {
   --dbkext-eir-hover-ring-color: #2563eb;
   --dbkext-eir-hover-ring-width: 2px;
   --dbkext-eir-hover-ring-offset: 2px;
 }
 ```
-Set the width to `0px` to suppress the ring for this selector while preserving foreground promotion. When active, the ring uses the `.dbkext-event-icon-rules-hover-ring` class on the event and its badge anchor. If two matching icons specify a ring for the same event, normal CSS specificity and source order decide which style wins. Use [the page-wide hover controls](recipes.md#control-hover-stacking-and-sidebar-visibility) to change the stacking behavior itself.
+To turn the outline on or off for all events brought to the front, use **Outline events brought to the front** in Advanced Settings. When active, the ring uses the `.dbkext-event-icon-rules-hover-ring` class on the event and its badge anchor. If two matching icons specify a ring for the same event, selector specificity decides which style wins. If specificity is equal, the icon higher in the Icon List takes priority. Use [the page-wide hover controls](recipes.md#control-hover-stacking-and-sidebar-visibility) to change the stacking behavior itself.
 
 ## Use artwork from a URL
 
