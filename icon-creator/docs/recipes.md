@@ -544,14 +544,14 @@ If a handler throws or its returned Promise rejects, DayBack reports the error a
 
 ### Control hover stacking and sidebar visibility
 
-Select the **Advanced Settings** gear in the Icon List footer or on the setup screen. Outlines and hover stacking are on for all events by default, even before you add your first icon.
+Select the **Advanced Settings** gear in the Icon List footer or on the setup screen. All four switches are on by default. Hover stacking and outlines work even before you add your first icon.
 
 | Setting | What it does |
 | --- | --- |
-| **Bring hovered events to the front** | Shows hovered events above overlapping events and enables the two settings below. |
-| **Only bring events with corner badges to the front** | Off by default. Turn it on to limit foregrounding to events with corner badges. |
-| **Outline events brought to the front** | Draws a ring around each event brought to the front and its corner badges. |
 | **Show icons in Unscheduled Events** | Shows matching icons beside events in the Unscheduled sidebar. |
+| **Bring hovered events to the front** | Shows hovered events above overlapping events and enables the two settings below. |
+| **Include events without corner badges** | Includes all hovered events. Turn it off to bring only events with corner badges to the front. |
+| **Outline events brought to the front** | Draws a ring around each event brought to the front and its corner badges. |
 
 Choose **Apply & Return to Icon List** or **Apply & Return to Setup** to save the settings for the group and apply them in your calendar. Other open calendars pick up the settings when reloaded. **Cancel** discards edits made on this screen.
 

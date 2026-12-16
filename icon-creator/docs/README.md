@@ -6,7 +6,7 @@ While the general user guide covers configuring icons through the wizard, this c
 
 Perhaps you want an icon to appear in a different color in the Unscheduled sidebar, increase its size on mobile devices, or change its appearance when someone hovers over a calendar event. You can even make icons interactive by revealing appointment details on hover or opening a custom menu on click.
 
-The examples throughout this guide are designed to help you build on what you already have. Start with an existing icon rule, find the example closest to what you want to accomplish, and adapt it to suit your workflow.
+The examples throughout this guide are designed to help you build on what you already have. Start with an icon you already use, find the example closest to what you want to accomplish, and adapt it to suit your workflow.
 
 <a name="start-here"></a>
 

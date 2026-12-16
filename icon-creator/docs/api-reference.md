@@ -97,7 +97,7 @@ Invalid API requests can throw an `IconRuleActionError` with a `code` you can ch
 | `UNSUPPORTED_CHANNEL` | A visible placement cannot apply the requested background or border. |
 | `INVALID_COLOR` | A supplied color is outside the supported formats or ranges. |
 
-Use [Advanced → Custom CSS](artwork-and-styling.md#style-icons-with-css) for styling saved with the icon. For CSS maintained in DayBack’s global stylesheet, you can target the readable Icon Action ID with `#calendar .dbkext-event-icon-rules-icon[data-icon-action-id="appointment-confirmation"]`. That selector follows the ID, so update it if you change the ID in Advanced. If you build a selector from a JavaScript value, escape it with `CSS.escape()`. Use `element` inside a handler when you already have the target.
+Use [Advanced → Custom CSS](artwork-and-styling.md#style-icons-with-css) for styling saved with the icon. **Browse Starter CSS** generates selectors for the configured icon or every use of its artwork. In DayBack’s global stylesheet, you can also target the readable Icon Action ID with `#calendar .dbkext-event-icon-rules-icon[data-icon-action-id="appointment-confirmation"]`. This readable ID selector is for the global stylesheet. Update it if you change the ID in Advanced. If you build a selector from a JavaScript value, escape it with `CSS.escape()`. Use `element` inside a handler when you already have the target.
 
 | Rendered attribute | What it identifies |
 | --- | --- |
